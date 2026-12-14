@@ -14,7 +14,9 @@ async function startPicker(args: string[]) {
       const md = await fs.readFile(new URL(`../${folder}/README.md`, import.meta.url), 'utf-8')
       const title = md.match(/^# (.*)/)?.[1].trim() || ''
       return {
-        title: title ? `${folder} | ${title}` : folder,
+        title: title
+          ? `${folder} | ${title}`
+          : folder,
         value: folder,
       } as const
     }))
@@ -33,8 +35,11 @@ async function startPicker(args: string[]) {
   args = args.filter(arg => arg !== '-y')
 
   if (result.folder) {
-    if (args[0] === 'dev')
-      execa('code', [fileURLToPath(new URL(`../${result.folder}/src/slides.md`, import.meta.url))])
+    if (args[0] === 'dev') {
+      execa('code', [
+        fileURLToPath(new URL(`../${result.folder}/src/slides.md`, import.meta.url)),
+      ])
+    }
     await execa('pnpm', ['run', ...args], {
       cwd: new URL(`../${result.folder}/src`, import.meta.url),
       stdio: 'inherit',

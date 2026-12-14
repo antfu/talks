@@ -408,7 +408,9 @@ data.foo // 'bar'
 
 ```ts
 function unref<T>(r: Ref<T> | T): T {
-  return isRef(r) ? r.value : r
+  return isRef(r)
+    ? r.value
+    : r
 }
 ```
 
@@ -637,7 +639,9 @@ foo === bar // true
 ```ts
 function useFoo(foo: Ref<string> | string) {
   // 不需要额外操作
-  const bar = isRef(foo) ? foo : ref(foo)
+  const bar = isRef(foo)
+    ? foo
+    : ref(foo)
 
   // 与上面的代码等效
   const bar = ref(foo)

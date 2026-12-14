@@ -12,7 +12,9 @@ function getPosition(index: number, login: string) {
   const column = index % COLUMNS
   const odd = row % 2 === 1
   return {
-    left: `${column * (SIZE + PADDING) + (odd ? (SIZE + PADDING) / 2 : 0) + OFFSET_X}px`,
+    left: `${column * (SIZE + PADDING) + (odd
+      ? (SIZE + PADDING) / 2
+      : 0) + OFFSET_X}px`,
     top: `${row * (SIZE + PADDING) * 0.95 + OFFSET_Y}px`,
     width: `${SIZE}px`,
     height: `${SIZE}px`,
