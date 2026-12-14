@@ -15,25 +15,13 @@ const items: DataItem[] = [
     name: 'static-site-generator',
     display: 'Static Site Generator',
     color: '#fb923c',
-    to: [
-      'framework',
-      'bundler',
-      'markdown-compiler',
-      'image-process',
-    ],
+    to: ['framework', 'bundler', 'markdown-compiler', 'image-process'],
   },
   {
     name: 'framework',
     display: 'Framework',
     color: '#4ade80',
-    to: [
-      'routing',
-      'state-management',
-      'ide-plugins',
-      'devtools',
-      'compiler',
-      'testing',
-    ],
+    to: ['routing', 'state-management', 'ide-plugins', 'devtools', 'compiler', 'testing'],
   },
   {
     name: 'routing',

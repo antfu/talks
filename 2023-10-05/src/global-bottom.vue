@@ -57,12 +57,8 @@ const mouseY = computed(() => {
 const size = computed(() => 520 * +(formatter.value.glowSize || 1) * scaleFactor.value)
 const blur = computed(() => 140 * +(formatter.value.glowSize || 1) * scaleFactor.value)
 const followMouse = computed(() => glowFollow.value && pressed.value)
-const left = computed(() => (followMouse.value
-  ? mouseX.value
-  : formatter.value.glowX ?? '80'))
-const top = computed(() => (followMouse.value
-  ? mouseY.value
-  : formatter.value.glowY ?? '30'))
+const left = computed(() => (followMouse.value ? mouseX.value : formatter.value.glowX ?? '80'))
+const top = computed(() => (followMouse.value ? mouseY.value : formatter.value.glowY ?? '30'))
 
 const transitionClass = ref('')
 function updateClass() {

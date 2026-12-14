@@ -792,28 +792,26 @@ clicks: 5
 
 <div grid="~ cols-2 gap-x-8">
 
-```ts {*|6|7|8-9|11-17} {at: 0}
+```ts {*|5|6|7-8|10-16} {at: 0}
 // vite.config.ts
 export default {
-  plugins: [
-    {
-      name: 'my-plugin',
-      enforce: 'post',
-      transform(code, id) {
-        if (!id.endsWith('.vue'))
-          return
+  plugins: [{
+    name: 'my-plugin',
+    enforce: 'post',
+    transform(code, id) {
+      if (!id.endsWith('.vue'))
+        return
 
-        return code.replace(
-          /_resolveComponent\("(.+?)"/g,
-          (_, name) => {
-            const component = findComponent(name)
-            // 注入導入程式碼 (略)
-            return component.path
-          }
-        )
-      }
+      return code.replace(
+        /_resolveComponent\("(.+?)"/g,
+        (_, name) => {
+          const component = findComponent(name)
+          // 注入導入程式碼 (略)
+          return component.path
+        }
+      )
     }
-  ]
+  }]
 }
 ```
 

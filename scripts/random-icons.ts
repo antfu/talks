@@ -1,10 +1,4 @@
-const take = [
-  'carbon',
-  'ri',
-  'ph',
-  'tabler',
-  'catppuccin',
-]
+const take = ['carbon', 'ri', 'ph', 'tabler', 'catppuccin']
 
 const icons = (await Promise.all(take.map(async (name) => {
   const collection = await import(`@iconify/json/json/${name}.json`).then(r => r.default)
