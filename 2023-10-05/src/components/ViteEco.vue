@@ -4,7 +4,7 @@
 import { useNow } from '@vueuse/core'
 import { computed, onActivated, ref } from 'vue'
 
-const imagesRecord = import.meta.glob('../public/ecosystem/*.{svg,png}', { eager: true, as: 'url' })
+const imagesRecord = import.meta.glob<string>('../public/ecosystem/*.{svg,png}', { eager: true, query: '?url', import: 'default' })
 const images = Object.values(imagesRecord)
   .map(i => i.replace('/public/', '/'))
   .sort(() => Math.random() - 0.5)
@@ -17,7 +17,7 @@ const lines = Array.from({ length: 6 }, (_, idx) => (
       : images.slice(images.length / 3 * 2)
 ).sort(() => Math.random() - 0.5))
 
-const time = useNow({ interval: 'requestAnimationFrame' })
+const time = useNow()
 const _now = ref(Date.now())
 const offset = computed(() => +time.value - _now.value)
 

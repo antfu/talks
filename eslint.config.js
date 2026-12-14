@@ -24,4 +24,5 @@ export default antfu({
     'markdown/heading-increment',
     'markdown/no-missing-link-fragments',
     'import/newline-after-import',
+    'antfu/reasonable-newline',
   )

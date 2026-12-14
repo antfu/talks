@@ -5,7 +5,7 @@ import '@slidev/cli'
 export default defineConfig({
   slidev: {
     markdown: {
-      markdownItSetup(md) {
+      markdownSetup(md) {
         md.use(MarkdownItMagicLink)
       },
     },
