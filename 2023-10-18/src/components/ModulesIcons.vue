@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /// <reference types="vite/client" />
 
-const imagesRecord = import.meta.glob('../public/modules/*.{svg,png}', { eager: true, as: 'url' })
+const imagesRecord = import.meta.glob<string>('../public/modules/*.{svg,png}', { eager: true, query: '?url', import: 'default' })
 const images = Object.values(imagesRecord)
   .map(i => i.replace('/public/', '/'))
   .sort(() => Math.random() - 0.5)

@@ -4,7 +4,7 @@
 import { useNow } from '@vueuse/core'
 import { computed, onActivated, ref } from 'vue'
 
-const imagesRecord = import.meta.glob('../public/ecosystem/*.{svg,png}', { eager: true, as: 'url' })
+const imagesRecord = import.meta.glob<string>('../public/ecosystem/*.{svg,png}', { eager: true, query: '?url', import: 'default' })
 const images = Object.values(imagesRecord)
   .map(i => i.replace('/public/', '/'))
   .sort(() => Math.random() - 0.5)
