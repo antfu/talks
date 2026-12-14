@@ -492,16 +492,20 @@ Here I also made an icon explorer for Iconify called Icônes. You can browser al
 <div flex="~ col gap-2">
 <div op75 v-click>Import the Iconify library on entry (or CDN):</div>
 <div v-after>
+
 ```ts
 import 'iconify-icon'
 ```
+
 </div>
 
 <div op75 v-click>Usage as Web Components:</div>
 <div v-after>
+
 ```html
 <iconify-icon icon="mdi:home"></iconify-icon>
 ```
+
 </div>
 
 <div op75 v-click>Upon usage, iconify will fetch the icon from their API to render it.</div>

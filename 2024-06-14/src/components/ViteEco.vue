@@ -17,7 +17,7 @@ const lines = Array.from({ length: 6 }, (_, idx) => (
       : images.slice(images.length / 3 * 2)
 ).sort(() => Math.random() - 0.5))
 
-const time = useNow({ interval: 'requestAnimationFrame' })
+const time = useNow()
 const _now = ref(Date.now())
 const offset = computed(() => +time.value - _now.value)
 
